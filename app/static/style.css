@@ -1,0 +1,49 @@
+:root {
+  --bg: #f6f7f9; --panel: #fff; --text: #1d2330; --muted: #667085; --line: #e3e6ea;
+  --accent: #2457c5; --ok: #157f3b; --warn: #9a6200; --bad: #b42318;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14171c; --panel: #1c2027; --text: #e6e8eb; --muted: #98a2b3; --line: #2d333c;
+          --accent: #7aa2ff; --ok: #4ccb7e; --warn: #f0b43c; --bad: #ff7a70; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+header { display: flex; align-items: center; gap: 24px; padding: 10px 20px; background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2; }
+header h1 { font-size: 18px; margin: 0; }
+nav button { background: none; border: 0; padding: 8px 12px; color: var(--muted); cursor: pointer; font: inherit; border-bottom: 2px solid transparent; }
+nav button.active { color: var(--text); border-bottom-color: var(--accent); }
+#running-badge { margin-left: auto; color: var(--warn); font-weight: 600; }
+main { padding: 16px 20px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin-bottom: 16px; min-width: 0; }
+.split { display: grid; grid-template-columns: minmax(320px, 1fr) 2.2fr; gap: 16px; align-items: start; }
+#tab-files .split { grid-template-columns: 1fr 1fr; }
+@media (max-width: 1000px) { .split, #tab-files .split { grid-template-columns: 1fr; } }
+h2 { font-size: 16px; margin: 0 0 10px; } h3 { font-size: 14px; margin: 18px 0 6px; }
+.muted { color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: 12px; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+#runs-table tbody tr { cursor: pointer; } #runs-table tbody tr:hover, #runs-table tr.sel { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px 16px; }
+.grid .wide { grid-column: 1 / -1; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+input, select { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--text); }
+#props-table input { width: 100%; }
+button { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--text); cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; margin-top: 12px; }
+button.danger { color: var(--bad); }
+details { margin-top: 12px; } summary { cursor: pointer; color: var(--muted); margin-bottom: 8px; }
+.callout { margin-top: 14px; padding: 10px 12px; border-left: 3px solid var(--warn); background: color-mix(in srgb, var(--warn) 10%, transparent); border-radius: 4px; }
+.msg { margin-left: 12px; } .msg.err { color: var(--bad); } .msg.ok { color: var(--ok); }
+.s-done, .s-imported { color: var(--ok); } .s-running, .s-queued, .s-stopping { color: var(--warn); } .s-failed, .s-interrupted, .s-stopped { color: var(--bad); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin: 10px 0; }
+.tile { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+.tile b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.tile span { font-size: 12px; color: var(--muted); }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 12px; }
+pre { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px; max-height: 260px; overflow: auto; font-size: 12px; white-space: pre-wrap; }
+ul.files { list-style: none; padding: 0; } ul.files li { padding: 4px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 8px; }
+.upload { display: flex; gap: 8px; margin-top: 10px; }
+.errs { font-size: 12px; color: var(--muted); }
+a { color: var(--accent); }

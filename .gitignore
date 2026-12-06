@@ -1,0 +1,8 @@
+.env
+data/runs/*
+!data/runs/.gitkeep
+data/datafiles/*
+!data/datafiles/.gitkeep
+__pycache__/
+.venv/
+*.jtl

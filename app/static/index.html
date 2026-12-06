@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoadLab - JMeter step-load runner</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>LoadLab</h1>
+  <nav>
+    <button data-tab="runs" class="active">Runs</button>
+    <button data-tab="new">New run</button>
+    <button data-tab="files">Plans &amp; data</button>
+  </nav>
+  <span id="running-badge" hidden></span>
+</header>
+
+<main>
+  <!-- Runs list + detail -->
+  <section id="tab-runs">
+    <div class="split">
+      <div class="panel" id="runs-list-panel">
+        <h2>Runs</h2>
+        <table id="runs-table"><thead><tr><th>Run</th><th>Steps (users)</th><th>Status</th><th>Peak OK/s</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div class="panel" id="run-detail">
+        <p class="muted">Select a run.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- New run -->
+  <section id="tab-new" hidden>
+    <form id="run-form" class="panel">
+      <h2>New step-load run</h2>
+      <div class="grid">
+        <label>Plan <select name="plan" required></select></label>
+        <label>Steps (users, comma separated) <input name="steps" value="1,200,500,1000,1500,2000" required></label>
+        <label>Ramp-up per step (s) <input name="ramp_seconds" type="number" value="60" min="1"></label>
+        <label>Hold per step (s) <input name="hold_seconds" type="number" value="180" min="1"></label>
+        <label>Cool-down between steps (s) <input name="cooldown_seconds" type="number" value="60" min="0"></label>
+        <label>Think time min (ms) <input name="think_min_ms" type="number" value="1000" min="0"></label>
+        <label>Think time random range (ms) <input name="think_range_ms" type="number" value="2000" min="0"></label>
+        <label>Expected response time (s, for the estimate) <input name="expected_response_s" type="number" value="2" step="0.1" min="0.1"></label>
+        <label class="wide">Note <input name="note" maxlength="500" placeholder="What is this run for?"></label>
+      </div>
+
+      <details>
+        <summary>Advanced</summary>
+        <div class="grid">
+          <label>Users property <input name="users_prop" value="USERS"></label>
+          <label>Ramp property <input name="ramp_prop" value="RAMP_SECONDS"></label>
+          <label>Hold property <input name="hold_prop" value="HOLD_SECONDS"></label>
+          <label>Think min property <input name="think_min_prop" value="THINK_MIN_MS"></label>
+          <label>Think range property <input name="think_range_prop" value="THINK_RANGE_MS"></label>
+          <label>Report label filter (regex) <input name="report_filter" value="^[^_].*"></label>
+        </div>
+      </details>
+
+      <h3>Plan properties</h3>
+      <p class="muted">Defaults come from the plan (<code>${__P(NAME,default)}</code>) and its sidecar <code>.properties</code> file. Fill in an override only where you want a different value for this run.</p>
+      <table id="props-table"><thead><tr><th>Property</th><th>Plan default</th><th>Sidecar file</th><th>Override</th></tr></thead><tbody></tbody></table>
+
+      <div id="estimate" class="callout"></div>
+      <label id="confirm-wrap" hidden>Type <b id="confirm-word"></b> to confirm <input name="confirm" autocomplete="off"></label>
+      <button type="submit" class="primary">Start run</button>
+      <span id="form-msg" class="msg"></span>
+    </form>
+  </section>
+
+  <!-- Files -->
+  <section id="tab-files" hidden>
+    <div class="split">
+      <div class="panel">
+        <h2>Test plans</h2>
+        <p class="muted"><code>.jmx</code> plans, plus an optional <code>&lt;plan&gt;.properties</code> next to each one for defaults (data file paths, host, etc.).</p>
+        <ul id="plans-list" class="files"></ul>
+        <form class="upload" data-kind="plans"><input type="file" name="file" accept=".jmx,.properties" required><button>Upload</button></form>
+      </div>
+      <div class="panel">
+        <h2>Data files</h2>
+        <p class="muted">CSV files used by the plans. In plans and properties files, refer to them as <code id="datadir"></code>/&lt;name&gt;.</p>
+        <ul id="data-list" class="files"></ul>
+        <form class="upload" data-kind="datafiles"><input type="file" name="file" accept=".csv,.txt,.json" required><button>Upload</button></form>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
